@@ -1,0 +1,38 @@
+﻿html:has(dialog[open]){overflow:hidden}
+details button{border-bottom:1px solid;padding:6px 0;margin:0 18px 8px 0;font-weight:bold}
+details button:hover{color:#97340e}
+dialog#enquiry{max-height:94dvh;overscroll-behavior:contain;width:min(94%,630px);padding:clamp(24px,4vh,40px);background:linear-gradient(140deg,#282e34f5,#0b1017f7);border:1px solid #ffffff42}
+dialog::backdrop{background:#050708b8;backdrop-filter:blur(9px)}
+.dismiss{position:absolute;right:16px;top:14px;font:28px Arial;background:#ffffff12;border-radius:50%;width:38px;height:38px}
+.dismiss:hover{background:#ffffff32}
+dialog h2{font-size:clamp(36px,5.6vh,52px);margin:16px 0 20px}
+#request{float:none;font-size:14px}
+#request label{display:block;margin-bottom:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#request input,#request select,#request textarea{display:block;width:100%;border:1px solid #ffffff38;background:#181e25;color:white;font:16px Arial;margin-top:6px;padding:10px;border-radius:6px;resize:vertical;transition:border-color .25s,box-shadow .25s}
+#request label:focus-within{color:#ffa170}
+#request :is(input,select,textarea):focus{outline:none;border-color:var(--fire);box-shadow:0 0 0 3px #ff65252b}
+#request p{font-size:13px;margin-bottom:12px}
+[role=alert]{color:#ffa583;margin-bottom:10px}
+#request button{width:100%;justify-content:center;height:48px}
+#request button:hover{transform:translateY(-2px)}
+button:disabled{cursor:progress;opacity:.65}
+#flight,#receipt{text-align:center}
+#flight canvas{width:100%;display:block;aspect-ratio:520/427}
+#flight button{padding:12px}
+#receipt p{white-space:pre-line;font-size:16px;margin:20px auto 26px}
+#receipt h3{font:700 clamp(32px,5vw,46px)/1.05 Barlow;margin:20px 0}
+.tick{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;margin:30px auto 20px;background:var(--fire);font-size:40px;box-shadow:0 0 50px #ff652568}
+@media(max-width:560px){.pair{display:block}}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:sheetIn .5s cubic-bezier(.2,.7,.2,1)}
+ #request>*,#receipt,details[open] p{animation:enter .38s both}
+ #request>:nth-child(2){animation-delay:.07s}
+ #request>:nth-child(3){animation-delay:.14s}
+ #request>:nth-child(4){animation-delay:.21s}
+ #request>:nth-child(n+5){animation-delay:.28s}
+ .tick{animation:tick .7s cubic-bezier(.2,1.5,.4,1) both}
+}
+@keyframes tick{from{opacity:0;transform:scale(.35)}}
+@keyframes sheetIn{from{opacity:0;transform:scale(.95) translateY(40px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
