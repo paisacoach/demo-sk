@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/SK-Air-Netlify/",
+      "permanent": true
+    }
+  ]
+}
